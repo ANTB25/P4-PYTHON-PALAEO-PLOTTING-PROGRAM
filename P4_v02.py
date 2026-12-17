@@ -1392,7 +1392,7 @@ non_std_scaling_5 = str(par_dict["NSC 5**"]).strip()
 
 non_std_list = [non_std_scaling_1, non_std_scaling_2, non_std_scaling_3, \
                        non_std_scaling_4, non_std_scaling_5]
-non_std_list = ["none" if x == "NONE" else x for x in non_std_list]
+non_std_list = ["none" if x == "none" else x for x in non_std_list]
 
 non_std_list = [x for x in non_std_list if x != "none" and \
                 pd.isnull(x) == False]
@@ -2391,9 +2391,6 @@ if non_std_list[3] != "none" and non_std_list[4] == "none":
         diff_list_ratios_dict[non_std_scaling_3] = 1
         diff_list_ratios_dict[non_std_scaling_2] = 1
         diff_list_ratios_dict[non_std_scaling_1] = 1
-    
-    for x in range(ST, EN - 1):
-        diff_list_ratios_dict[x] = diff_list_ratios_dict_1
 
 if non_std_list[2] != "none" and non_std_list[3] == "none":
     if pd.isnull(non_std_list[2]) == False and \
@@ -2654,7 +2651,7 @@ if non_std_list[3]!= "none":
     
     # Apply size choices from user to graph scaling.
     diff_list_ratios_dict[non_std_scaling_4] = \
-        diff_list_ratios_dict[non_std_scaling_3] * (non_std_scaling_4_size)
+        diff_list_ratios_dict[non_std_scaling_4] * (non_std_scaling_4_size)
         
 # User input error checking. Make sure the slots for NSC are used in order.
 if non_std_list[4] != "none": 
